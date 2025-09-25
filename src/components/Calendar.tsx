@@ -91,7 +91,7 @@ const MoreDatesModal: React.FC<{
          onClick={(e)=>{ if(e.target===e.currentTarget) onClose(); }}>
       <div className="w-[760px] max-w-full rounded-[18px] border border-[#ffe0c2] bg-white shadow-[0_30px_80px_rgba(0,0,0,0.25)] overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#ffe0c2] bg-gradient-to-b from-[#fff9f4] to-white">
-          <div className="font-mobiletitle">More dates</div>
+          <div className="font-mobiletitle">Next Week</div>
           <button className="rounded-lg border border-[#ffe0c2] bg-white px-3 py-1.5 text-sm" onClick={onClose}>Close</button>
         </div>
         <div className="p-4 grid grid-cols-7 gap-2">
@@ -405,14 +405,14 @@ const ActivityCalendar: React.FC<{ week: string; activities: DayEntry[]; }> = ({
         {/* 8th tile — behaves like a card in layout, but visually transparent (Option 1 + focus-visible ring) */}
         <button
           type="button"
-          aria-label="More dates"
+          aria-label="Next week"
           onClick={() => setOpenDates(true)}
           className="hidden md:flex h-[280px] items-center justify-center rounded-xxl cursor-pointer select-none
                      transform-gpu transition-transform duration-200 ease-out hover:scale-[1.03] hover:z-10
                      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zostel-600 bg-transparent"
         >
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-extrabold text-zostel-600 shadow-[0_2px_8px_rgba(241,86,63,0.12)]">
-            More dates →
+            Next week →
           </span>
         </button>
       </div>
@@ -420,7 +420,7 @@ const ActivityCalendar: React.FC<{ week: string; activities: DayEntry[]; }> = ({
       {/* Mobile fallback button (visible on small screens) */}
       <div className="mt-3 flex justify-end md:hidden">
         <button className="text-sm text-zostel-600 hover:opacity-90 underline" onClick={()=>setOpenDates(true)}>
-          More dates →
+          Next Week →
         </button>
       </div>
 
