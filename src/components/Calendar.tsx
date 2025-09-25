@@ -96,7 +96,7 @@ const MoreDatesModal: React.FC<{
     >
       <div className="w-[760px] max-w-full rounded-[18px] border border-[#ffe0c2] bg-white shadow-[0_30px_80px_rgba(0,0,0,0.25)] overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#ffe0c2] bg-gradient-to-b from-[#fff9f4] to-white">
-          <div className="font-mobiletitle">Next 2 Weeks</div>
+          <div className="font-mobiletitle">2 Week Calender</div>
           <button
             className="rounded-lg border border-[#ffe0c2] bg-white px-3 py-1.5 text-sm"
             onClick={onClose}
