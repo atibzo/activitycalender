@@ -87,27 +87,46 @@ const MoreDatesModal: React.FC<{
     : 0;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-5"
-         onClick={(e)=>{ if(e.target===e.currentTarget) onClose(); }}>
+    <div
+      className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-5"
+      onClick={(e)=>{ if(e.target===e.currentTarget) onClose(); }}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Choose a date in the next two weeks"
+    >
       <div className="w-[760px] max-w-full rounded-[18px] border border-[#ffe0c2] bg-white shadow-[0_30px_80px_rgba(0,0,0,0.25)] overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#ffe0c2] bg-gradient-to-b from-[#fff9f4] to-white">
-          <div className="font-mobiletitle">Next Week</div>
-          <button className="rounded-lg border border-[#ffe0c2] bg-white px-3 py-1.5 text-sm" onClick={onClose}>Close</button>
+          <div className="font-mobiletitle">Next 2 Weeks</div>
+          <button
+            className="rounded-lg border border-[#ffe0c2] bg-white px-3 py-1.5 text-sm"
+            onClick={onClose}
+          >
+            Close
+          </button>
         </div>
+
+        {/* Helper note */}
+        <div className="px-5 pt-3 text-sm text-[#667085]">
+          We publish activities two weeks ahead—check back later for more ✨
+        </div>
+
         <div className="p-4 grid grid-cols-7 gap-2">
           {grid.map(iso=>{
             const d = new Date(iso+'T00:00:00');
             const day = byISO.get(iso);
             const n = count(day);
             return (
-              <button key={iso}
-                className="rounded-xl border border-[#eee] p-2 text-left hover:border-zostel-600 transition"
-                onClick={()=>{ onPick(iso); onClose(); }}>
+              <button
+                key={iso}
+                className="rounded-xl border border-[#eee] p-2 text-left hover:border-zostel-600 transition focus:outline-none focus:ring-2 focus:ring-zostel-600"
+                onClick={()=>{ onPick(iso); onClose(); }}
+                aria-label={`${d.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'})}: ${n>0 ? `${n} activities available` : 'No activities yet'}`}
+              >
                 <div className="text-sm font-semibold">
                   {d.toLocaleDateString(undefined,{weekday:'short'})} {d.getDate()}
                 </div>
                 <div className="text-xs text-[#667085] mt-1">
-                  {n>0 ? `${n} activities · click to show` : 'No activities'}
+                  {n>0 ? `${n} activities · tap to view` : 'No activities yet'}
                 </div>
               </button>
             );
